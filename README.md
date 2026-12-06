@@ -10,6 +10,10 @@
   <img src="https://img.shields.io/badge/Aberto%20a%20oportunidades-remoto-2ea44f?style=for-the-badge" alt="Aberto a oportunidades">
 </p>
 
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=cs,dotnet,postgres,redis,rabbitmq,docker,githubactions,azure,git,js,vue&perline=11" alt="Tecnologias" />
+</p>
+
 ---
 
 ## Sobre mim
@@ -41,13 +45,13 @@ Aqui no GitHub eu exploro o que vai além do dia a dia: **mensageria, consistên
 
 ```mermaid
 flowchart LR
-    C[Cliente] -->|POST /orders + Idempotency-Key| API[Orders API]
-    API -->|mesma transação| DB[(PostgreSQL\nPedidos + Outbox)]
-    DB --> OUT[Outbox Publisher]
-    OUT -->|eventos| MQ[[RabbitMQ]]
-    MQ --> W[Payment Worker]
-    W -->|lock distribuído| R[(Redis)]
-    W -->|falhas após retentativas| DLQ[[Dead Letter Queue]]
+    C["Cliente"] -->|"POST /orders + Idempotency-Key"| API["Orders API"]
+    API -->|"mesma transação"| DB[("PostgreSQL<br/>Pedidos + Outbox")]
+    DB --> OUT["Outbox Publisher"]
+    OUT -->|"eventos"| MQ[["RabbitMQ"]]
+    MQ --> W["Payment Worker"]
+    W -->|"lock distribuído"| R[("Redis")]
+    W -->|"falhas após retentativas"| DLQ[["Dead Letter Queue"]]
 ```
 
 ---
